@@ -48,7 +48,7 @@ header p{font-size:.7rem;opacity:.7}
 .view.active{display:flex}
 
 /* ── SETUP ── */
-.setup-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:10px}
+.setup-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:10px;flex-shrink:0}
 .setup-card h2{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--green);margin-bottom:10px;letter-spacing:1px}
 
 .group-toggle{display:flex;gap:6px;margin-bottom:12px}
@@ -60,12 +60,12 @@ header p{font-size:.7rem;opacity:.7}
 .tog-btn.active{background:var(--green);border-color:var(--green);color:#fff}
 
 .player-row{display:flex;gap:7px;margin-bottom:7px;align-items:center}
-.player-row input{
+.player-row input,.field{
   flex:1;padding:8px 10px;border:2px solid var(--fw);border-radius:7px;
   font-size:.9rem;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;
-  transition:border-color .2s;
+  transition:border-color .2s;width:100%;
 }
-.player-row input:focus{border-color:var(--gl)}
+.player-row input:focus,.field:focus{border-color:var(--gl)}
 .pbadge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.72rem;color:#fff;flex-shrink:0}
 .p1{background:#4cc9f0}.p2{background:#f77f00}.p3{background:#9b5de5}
 
@@ -76,6 +76,10 @@ header p{font-size:.7rem;opacity:.7}
   cursor:pointer;width:100%;margin-top:6px;transition:background .2s;
 }
 .btn-primary:hover{background:#1f4e35}
+.btn-primary:disabled{opacity:.45;cursor:default}
+
+.hist-info{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.btn-link{background:none;border:none;color:#b02a37;font-size:.75rem;text-decoration:underline;cursor:pointer;margin-top:8px;font-family:'DM Sans',sans-serif}
 
 /* ── SAISIE compact ── */
 #view-score{gap:6px}
@@ -110,6 +114,48 @@ header p{font-size:.7rem;opacity:.7}
 .ball.done{background:var(--green);border-color:var(--green);color:#fff}
 .ball.current{border-color:var(--gl);color:var(--green);background:var(--gp)}
 
+/* ── VIDÉO DIFFÉRÉE ── */
+.cam-tools{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.cam-btn{
+  background:var(--card);border:2px solid var(--green);color:var(--green);border-radius:8px;
+  padding:7px 10px;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;
+  white-space:nowrap;
+}
+.cam-btn.on{background:var(--green);color:#fff}
+.cam-btn.main{flex:1}
+.cam-select{
+  border:2px solid var(--fw);border-radius:8px;padding:7px 6px;background:var(--card);
+  font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;color:var(--text);
+}
+.cam-card{
+  position:relative;background:#000;border-radius:var(--r);overflow:hidden;
+  flex-shrink:0;width:100%;aspect-ratio:16/9;max-height:48vh;display:none;
+}
+.cam-card.visible{display:block}
+.cam-card canvas{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.cam-card canvas.mirror{transform:scaleX(-1)}
+.cam-badge{
+  position:absolute;top:8px;left:8px;background:rgba(220,53,69,.9);color:#fff;
+  font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:12px;letter-spacing:.3px;
+}
+.cam-badge.paused{background:rgba(244,162,97,.95)}
+.cam-status{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:.9rem;font-weight:600;text-align:center;padding:20px;pointer-events:none;
+}
+.cam-ov{position:absolute;bottom:8px;right:8px;display:flex;gap:6px}
+.cam-ov button{
+  width:40px;height:40px;border-radius:50%;border:none;background:rgba(0,0,0,.55);
+  color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.cam-card.full{
+  position:fixed;inset:0;z-index:200;border-radius:0;max-height:none;aspect-ratio:auto !important;
+  width:100vw;height:100vh;
+}
+.cam-card.full .cam-ov button{width:54px;height:54px;font-size:1.4rem}
+.cam-card.full .cam-badge{font-size:1rem;padding:5px 12px}
+#cam-src{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px}
+
 /* Critères — layout en colonnes */
 .crit-grid{
   display:grid;grid-template-columns:1fr 1fr 1fr;
@@ -122,13 +168,27 @@ header p{font-size:.7rem;opacity:.7}
 }
 .opt{
   background:var(--bg);border:2px solid transparent;border-radius:7px;
-  padding:6px 3px;cursor:pointer;text-align:center;
+  padding:6px 3px;cursor:pointer;text-align:center;color:var(--text);
   transition:all .15s;font-family:'DM Sans',sans-serif;
 }
 .opt:hover{border-color:var(--gl)}
 .opt.selected{background:var(--green);border-color:var(--green);color:#fff}
 .opt .pts{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;line-height:1;display:block}
 .opt .lbl{font-size:.62rem;display:block;opacity:.85;line-height:1.2;margin-top:1px}
+
+/* Critères moteurs 1-10 */
+.motor-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:8px;flex-shrink:0;display:flex;flex-direction:column;gap:7px}
+.motor-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3px}
+.motor-head h3{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.8px;color:var(--green)}
+.motor-head small{font-size:.62rem;color:var(--muted);margin-left:6px;font-weight:400;font-family:'DM Sans',sans-serif;letter-spacing:0}
+.motor-head .mval{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--green)}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.sc{
+  height:34px;border-radius:6px;cursor:pointer;
+  border:2px solid hsl(var(--h),45%,78%);background:hsl(var(--h),60%,96%);
+  font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--text);transition:all .12s;
+}
+.sc.selected{background:hsl(var(--h),62%,40%);border-color:hsl(var(--h),62%,40%);color:#fff;transform:scale(1.06)}
 
 /* Total + Valider */
 .bottom-bar{
@@ -139,6 +199,7 @@ header p{font-size:.7rem;opacity:.7}
   display:flex;align-items:center;gap:8px;flex:1;
 }
 .total-box span{font-size:.78rem;color:var(--text)}
+.total-box em{font-style:normal;font-size:.72rem;color:var(--muted)}
 .total-box strong{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--green);margin-left:auto}
 .btn-val{
   background:var(--gl);color:#fff;border:none;border-radius:8px;
@@ -147,7 +208,7 @@ header p{font-size:.7rem;opacity:.7}
 }
 .btn-val:hover{background:var(--green)}
 
-.alert-tiny{font-size:.75rem;color:#856404;background:#fff3cd;border-radius:6px;padding:5px 10px;display:none}
+.alert-tiny{font-size:.75rem;color:#856404;background:#fff3cd;border-radius:6px;padding:5px 10px;display:none;flex-shrink:0}
 
 /* ── PODIUM ── */
 #view-podium{gap:10px}
@@ -161,12 +222,21 @@ header p{font-size:.7rem;opacity:.7}
 .rank-2 .podium-bar{height:65px;background:linear-gradient(160deg,#d3d3d3,#868e96)}
 .rank-3 .podium-bar{height:45px;background:linear-gradient(160deg,#e0a96d,var(--bronze))}
 
-.detail-table{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;flex:1;overflow-y:auto}
+.detail-table{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:auto;flex-shrink:0;margin-top:10px}
 .detail-table table{width:100%;border-collapse:collapse}
-.detail-table th{background:var(--green);color:#fff;padding:7px 10px;font-size:.75rem;text-align:left;font-family:'Bebas Neue',sans-serif;letter-spacing:.8px}
-.detail-table td{padding:7px 10px;font-size:.8rem;border-bottom:1px solid var(--bg)}
+.detail-table th{background:var(--green);color:#fff;padding:7px 6px;font-size:.75rem;text-align:left;font-family:'Bebas Neue',sans-serif;letter-spacing:.8px;white-space:nowrap}
+.detail-table td{padding:7px 6px;font-size:.78rem;border-bottom:1px solid var(--bg)}
 .detail-table tr:last-child td{border-bottom:none}
-.detail-table .total-row td{font-weight:700;background:var(--gp)}
+.detail-table td.mot{color:#5a3e9b;font-weight:600}
+.detail-table th.mot{background:#5a3e9b}
+
+.export-row{display:flex;gap:6px;flex-shrink:0}
+.btn-export{
+  flex:1;background:#1d6f42;color:#fff;border:none;border-radius:8px;padding:10px 8px;
+  font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;
+}
+.btn-export:hover{background:#155232}
+.btn-export.alt{background:var(--card);color:#1d6f42;border:2px solid #1d6f42}
 
 .btn-reset{
   background:transparent;border:2px solid var(--green);color:var(--green);border-radius:8px;
@@ -174,6 +244,14 @@ header p{font-size:.7rem;opacity:.7}
   font-size:1rem;letter-spacing:1.5px;cursor:pointer;transition:all .2s;flex-shrink:0;
 }
 .btn-reset:hover{background:var(--green);color:#fff}
+
+/* TOAST */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+  background:var(--text);color:#fff;padding:9px 16px;border-radius:20px;font-size:.8rem;
+  opacity:0;transition:all .25s;pointer-events:none;z-index:300;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* SIGNATURE */
 .sig{
@@ -188,7 +266,7 @@ header p{font-size:.7rem;opacity:.7}
 <header>
   <div>
     <h1>⛳ Golf EPS</h1>
-    <p>Évaluation par groupes</p>
+    <p>Évaluation par groupes · vidéo différée</p>
   </div>
 </header>
 
@@ -201,6 +279,8 @@ header p{font-size:.7rem;opacity:.7}
 <!-- ══ SETUP ══ -->
 <div class="view active" id="view-setup">
   <div class="setup-card">
+    <h2>🏫 Classe</h2>
+    <input type="text" id="classe" class="field" placeholder="Ex. 2nde 4" maxlength="20" style="margin-bottom:12px">
     <h2>👥 Taille du groupe</h2>
     <div class="group-toggle">
       <button class="tog-btn active" id="tog2" onclick="setGroupSize(2)">Duo (2 élèves)</button>
@@ -221,12 +301,21 @@ header p{font-size:.7rem;opacity:.7}
     </div>
     <button class="btn-primary" onclick="startGame()">▶ Démarrer</button>
   </div>
+
+  <div class="setup-card">
+    <h2>📊 Résultats de la séance</h2>
+    <p class="hist-info" id="hist-info">Aucun groupe enregistré.</p>
+    <button class="btn-export" id="btn-export-all-setup" onclick="exportAll()">📥 Exporter toute la séance (Excel)</button>
+    <div><button class="btn-link" onclick="clearHist()">Vider l'historique</button></div>
+  </div>
+
   <div class="setup-card">
     <h2>📋 Barème</h2>
     <p class="bareme">
       <strong>Longueur :</strong> &lt;20m→1 · 20–50m→2 · 50–100m→3 · &gt;100m→5<br>
       <strong>Hauteur :</strong> Sol→1 · Basse→2 · Haute→5<br>
-      <strong>Direction :</strong> Côté→1 · Tordue→2 · Droite→5
+      <strong>Direction :</strong> Côté→1 · Tordue→2 · Droite→5<br>
+      <strong>Posture · Stabilité :</strong> note de 1 à 10 à chaque balle, après visionnage en différé (évaluation motrice, hors total de points)
     </p>
   </div>
   <div class="sig">by Quentin Delisle</div>
@@ -246,6 +335,28 @@ header p{font-size:.7rem;opacity:.7}
   <div class="roles-mini" id="roles-banner"></div>
 
   <div class="balls-row" id="progress-balls"></div>
+
+  <!-- Vidéo différée -->
+  <div class="cam-tools">
+    <button class="cam-btn main" id="cam-toggle" onclick="camToggle()">🎥 Activer la vidéo différée</button>
+    <select class="cam-select" id="cam-delay" onchange="camSetDelay(this.value)" title="Délai">
+      <option value="3">3 s</option>
+      <option value="5" selected>5 s</option>
+      <option value="8">8 s</option>
+      <option value="10">10 s</option>
+    </select>
+    <button class="cam-btn" id="cam-flip" onclick="camFlip()" title="Changer de caméra">🔄</button>
+  </div>
+  <div class="cam-card" id="cam-card">
+    <canvas id="cam-out"></canvas>
+    <div class="cam-badge" id="cam-badge">⏪ Différé 5 s</div>
+    <div class="cam-status" id="cam-status"></div>
+    <div class="cam-ov">
+      <button id="cam-pause" onclick="camPause()" title="Figer l'image">⏸</button>
+      <button id="cam-full" onclick="camFull()" title="Plein écran">⛶</button>
+    </div>
+  </div>
+  <video id="cam-src" playsinline muted autoplay></video>
 
   <!-- 3 critères en colonnes -->
   <div class="crit-grid">
@@ -273,11 +384,24 @@ header p{font-size:.7rem;opacity:.7}
     </div>
   </div>
 
-  <div id="alert-tiny" class="alert-tiny">⚠ Sélectionne les 3 critères.</div>
+  <!-- Critères moteurs -->
+  <div class="motor-card">
+    <div>
+      <div class="motor-head"><h3>🧍 Posture<small>placement, alignement, buste</small></h3><span class="mval" id="mval-pos">– /10</span></div>
+      <div class="scale" id="scale-pos"></div>
+    </div>
+    <div>
+      <div class="motor-head"><h3>⚖️ Stabilité<small>appuis, équilibre, finish</small></h3><span class="mval" id="mval-sta">– /10</span></div>
+      <div class="scale" id="scale-sta"></div>
+    </div>
+  </div>
+
+  <div id="alert-tiny" class="alert-tiny">⚠ Sélectionne les 3 critères de résultat + Posture et Stabilité.</div>
 
   <div class="bottom-bar">
     <div class="total-box">
       <span>Total balle</span>
+      <em id="motor-sum"></em>
       <strong id="ball-pts">–</strong>
     </div>
     <button class="btn-val" onclick="validateBall()">✅ Valider</button>
@@ -289,20 +413,26 @@ header p{font-size:.7rem;opacity:.7}
 <!-- ══ PODIUM ══ -->
 <div class="view" id="view-podium">
   <div id="podium-display"></div>
+  <div class="export-row">
+    <button class="btn-export" onclick="exportCurrent()">📥 Excel – ce groupe</button>
+    <button class="btn-export alt" onclick="exportAll()">📥 Excel – toute la séance</button>
+  </div>
   <button class="btn-reset" onclick="resetAll()">🔄 Nouveau groupe</button>
   <div class="sig">by Quentin Delisle</div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
+/* ════════════ ÉTAT ════════════ */
 let groupSize = 2;
 let players = [];
-let scores  = [];
+let scores  = [];          // scores[p] = [{len,hgt,dir,total,pos,sta}, ...]
 let current = { p:0, ball:0 };
-let picks   = { len:null, hgt:null, dir:null };
+let picks   = { len:null, hgt:null, dir:null, pos:null, sta:null };
+let lastRecord = null;
 
 const COLORS = ['#4cc9f0','#f77f00','#9b5de5'];
-
-// Roles: [frappeur, juge, (script)]
 const ROLES3 = [
   ['⛳ Frappeur','🏅 Juge','📝 Script'],
   ['📝 Script','⛳ Frappeur','🏅 Juge'],
@@ -313,6 +443,36 @@ const ROLES2 = [
   ['🏅 Juge','⛳ Frappeur'],
 ];
 
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const avg = a => a.length ? Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10 : '';
+
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ════════════ HISTORIQUE (séance) ════════════ */
+const LS_KEY='golfEPS_history_v1';
+function loadHist(){ try{ return JSON.parse(localStorage.getItem(LS_KEY))||[]; }catch(e){ return []; } }
+function saveHist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(hist)); }catch(e){} }
+let hist = loadHist();
+try{ const c=localStorage.getItem('golfEPS_classe'); if(c) document.getElementById('classe').value=c; }catch(e){}
+
+function updateHistInfo(){
+  const nG=hist.length, nE=hist.reduce((a,r)=>a+r.players.length,0);
+  document.getElementById('hist-info').textContent = nG
+    ? `${nG} groupe${nG>1?'s':''} enregistré${nG>1?'s':''} · ${nE} élève${nE>1?'s':''}`
+    : 'Aucun groupe enregistré.';
+  document.getElementById('btn-export-all-setup').disabled = !nG;
+}
+function clearHist(){
+  if(!hist.length) return;
+  if(!confirm('Effacer tous les résultats enregistrés sur cet appareil ?\nPense à exporter avant.')) return;
+  hist=[]; saveHist(); updateHistInfo(); toast('Historique vidé');
+}
+updateHistInfo();
+
+/* ════════════ SETUP ════════════ */
 function setGroupSize(n) {
   groupSize = n;
   document.getElementById('tog2').classList.toggle('active', n===2);
@@ -333,69 +493,84 @@ function startGame() {
   players = [0,1,2].slice(0,n).map(i=>document.getElementById('name'+i).value.trim()||'Joueur '+(i+1));
   scores  = players.map(()=>[]);
   current = { p:0, ball:0 };
+  try{ localStorage.setItem('golfEPS_classe', document.getElementById('classe').value.trim()); }catch(e){}
   renderScoreView();
-  document.getElementById('tab-score').click();
   showTab('score', document.getElementById('tab-score'));
 }
+
+/* ════════════ SAISIE ════════════ */
+function buildScales(){
+  ['pos','sta'].forEach(k=>{
+    document.getElementById('scale-'+k).innerHTML = Array.from({length:10},(_,i)=>
+      `<button class="sc" style="--h:${Math.round(i*12)}" onclick="sel('${k}',${i+1},this)">${i+1}</button>`).join('');
+  });
+}
+buildScales();
 
 function renderScoreView() {
   const { p, ball } = current;
   const ROLES = groupSize===3 ? ROLES3 : ROLES2;
 
-  // Top bar
   document.getElementById('current-player-name').textContent = '🏌️ ' + players[p];
   document.getElementById('ball-label').textContent = `Balle ${ball+1} / 5`;
-  document.getElementById('hitter-role').textContent = ROLES[p%ROLES.length][0];
+  document.getElementById('hitter-role').textContent = ROLES[p%ROLES.length][p];
 
-  // Roles mini (autres joueurs)
-  const rb = document.getElementById('roles-banner');
-  rb.innerHTML = players.map((name,i) => `
+  document.getElementById('roles-banner').innerHTML = players.map((name,i) => `
     <div class="rchip">
       <div class="dot" style="background:${COLORS[i]}"></div>
-      <span>${ROLES[p%ROLES.length][i]} ${name}</span>
+      <span>${ROLES[p%ROLES.length][i]} ${esc(name)}</span>
     </div>`).join('');
 
-  // Progress balles
-  const pb = document.getElementById('progress-balls');
-  pb.innerHTML = Array.from({length:5},(_,i)=>{
+  document.getElementById('progress-balls').innerHTML = Array.from({length:5},(_,i)=>{
     const cls = i<ball?'done':(i===ball?'current':'');
     return `<div class="ball ${cls}">${i<ball?'✓':'⛳'}</div>`;
   }).join('');
 
-  // Reset picks
-  picks = { len:null, hgt:null, dir:null };
-  document.querySelectorAll('.opt').forEach(b=>b.classList.remove('selected'));
+  picks = { len:null, hgt:null, dir:null, pos:null, sta:null };
+  document.querySelectorAll('.opt,.sc').forEach(b=>b.classList.remove('selected'));
   document.getElementById('ball-pts').textContent='–';
+  document.getElementById('motor-sum').textContent='';
+  document.getElementById('mval-pos').textContent='– /10';
+  document.getElementById('mval-sta').textContent='– /10';
   document.getElementById('alert-tiny').style.display='none';
 }
 
 function sel(crit, val, btn) {
   picks[crit] = val;
-  btn.closest('.crit-col').querySelectorAll('.opt').forEach(b=>b.classList.remove('selected'));
+  btn.closest('.crit-col, .scale').querySelectorAll('button').forEach(b=>b.classList.remove('selected'));
   btn.classList.add('selected');
-  const {len,hgt,dir}=picks;
+  if(crit==='pos'||crit==='sta') document.getElementById('mval-'+crit).textContent = val+' /10';
+  const {len,hgt,dir,pos,sta}=picks;
   if(len&&hgt&&dir) document.getElementById('ball-pts').textContent=(len+hgt+dir)+' pts';
+  document.getElementById('motor-sum').textContent =
+    (pos||sta) ? `P ${pos??'–'} · S ${sta??'–'}` : '';
 }
 
 function validateBall() {
-  const {len,hgt,dir}=picks;
-  if(!len||!hgt||!dir){ document.getElementById('alert-tiny').style.display='block'; return; }
+  const {len,hgt,dir,pos,sta}=picks;
+  if(!len||!hgt||!dir||!pos||!sta){ document.getElementById('alert-tiny').style.display='block'; return; }
   document.getElementById('alert-tiny').style.display='none';
-  scores[current.p].push(len+hgt+dir);
+  scores[current.p].push({len,hgt,dir,total:len+hgt+dir,pos,sta});
   current.ball++;
   if(current.ball===5){
     current.ball=0; current.p++;
     if(current.p===groupSize){ showPodium(); showTab('podium',document.getElementById('tab-podium')); return; }
+    toast(`Au tour de ${players[current.p]} 🏌️`);
   }
   renderScoreView();
 }
 
+/* ════════════ PODIUM ════════════ */
 function showPodium() {
-  const totals = players.map((n,i)=>({name:n,total:scores[i].reduce((a,b)=>a+b,0),idx:i}));
+  const totals = players.map((n,i)=>({
+    name:n, idx:i,
+    total:scores[i].reduce((a,b)=>a+b.total,0),
+    pos:avg(scores[i].map(b=>b.pos)),
+    sta:avg(scores[i].map(b=>b.sta)),
+  }));
   const sorted = [...totals].sort((a,b)=>b.total-a.total);
   const medals = ['🥇','🥈','🥉'];
 
-  // Podium visuel
   let podHtml;
   if(groupSize===3){
     const order=[sorted[1],sorted[0],sorted[2]];
@@ -403,31 +578,43 @@ function showPodium() {
     const rNum=[2,1,3];
     podHtml=`<div class="podium-wrap">`+order.map((pl,vi)=>`
       <div class="podium-block ${rClass[vi]}">
-        <div class="podium-name">${pl.name}</div>
+        <div class="podium-name">${esc(pl.name)}</div>
         <div class="podium-score">${pl.total} pts</div>
         <div class="podium-bar"><span class="rank">${rNum[vi]}</span></div>
       </div>`).join('')+`</div>`;
   } else {
     podHtml=`<div class="podium-wrap">`+sorted.map((pl,i)=>`
       <div class="podium-block ${i===0?'rank-1':'rank-2'}">
-        <div class="podium-name">${pl.name}</div>
+        <div class="podium-name">${esc(pl.name)}</div>
         <div class="podium-score">${pl.total} pts</div>
         <div class="podium-bar"><span class="rank">${i+1}</span></div>
       </div>`).join('')+`</div>`;
   }
 
   let tableHtml=`<div class="detail-table"><table>
-    <tr><th>Joueur</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>B5</th><th>Total</th></tr>`;
+    <tr><th>Joueur</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>B5</th><th>Total</th><th class="mot">Post.</th><th class="mot">Stab.</th></tr>`;
   totals.forEach(pl=>{
     const rank=sorted.findIndex(s=>s.idx===pl.idx);
     tableHtml+=`<tr>
-      <td><strong>${medals[rank]||''} ${pl.name}</strong></td>
-      ${scores[pl.idx].map(s=>`<td>${s}</td>`).join('')}
+      <td><strong>${medals[rank]||''} ${esc(pl.name)}</strong></td>
+      ${scores[pl.idx].map(s=>`<td>${s.total}</td>`).join('')}
       <td><strong>${pl.total}</strong></td>
+      <td class="mot">${pl.pos}</td><td class="mot">${pl.sta}</td>
     </tr>`;
   });
   tableHtml+=`</table></div>`;
   document.getElementById('podium-display').innerHTML=podHtml+tableHtml;
+
+  // Enregistrement dans l'historique de séance
+  const today = new Date().toDateString();
+  const nToday = hist.filter(r=>new Date(r.date).toDateString()===today).length;
+  lastRecord = {
+    date: new Date().toISOString(),
+    classe: document.getElementById('classe').value.trim(),
+    groupe: 'Groupe ' + (nToday+1),
+    players: players.map((name,i)=>({ name, balls: scores[i] }))
+  };
+  hist.push(lastRecord); saveHist(); updateHistInfo();
 }
 
 function resetAll() {
@@ -435,6 +622,214 @@ function resetAll() {
   [0,1,2].forEach(i=>{const el=document.getElementById('name'+i);if(el)el.value='';});
   showTab('setup', document.querySelectorAll('.tab-btn')[0]);
 }
+
+/* ════════════ EXPORT EXCEL ════════════ */
+const H_SYNTH = ['Date','Heure','Classe','Groupe','Élève','Total pts (/75)','Rang groupe','Moy. Posture /10','Moy. Stabilité /10','Moy. motrice /10'];
+const H_DETAIL = ['Date','Heure','Classe','Groupe','Élève','Balle','Longueur','Hauteur','Direction','Total balle','Posture /10','Stabilité /10'];
+
+function buildRows(records){
+  const synth=[], detail=[];
+  records.forEach(r=>{
+    const d=new Date(r.date);
+    const date=d.toLocaleDateString('fr-FR'), heure=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    const totals=r.players.map(p=>p.balls.reduce((a,b)=>a+b.total,0));
+    r.players.forEach((p,i)=>{
+      const mp=avg(p.balls.map(b=>b.pos)), ms=avg(p.balls.map(b=>b.sta));
+      const rang=1+totals.filter(t=>t>totals[i]).length;
+      synth.push([date,heure,r.classe,r.groupe,p.name,totals[i],rang,mp,ms,(mp!==''&&ms!=='')?Math.round((mp+ms)/2*10)/10:'']);
+      p.balls.forEach((b,j)=>detail.push([date,heure,r.classe,r.groupe,p.name,j+1,b.len,b.hgt,b.dir,b.total,b.pos,b.sta]));
+    });
+  });
+  return {synth,detail};
+}
+
+function loadXLSX(){
+  return new Promise((res,rej)=>{
+    if(window.XLSX) return res(window.XLSX);
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload=()=>window.XLSX?res(window.XLSX):rej('no XLSX');
+    s.onerror=()=>rej('load error');
+    document.head.appendChild(s);
+    setTimeout(()=>rej('timeout'),7000);
+  });
+}
+
+function fileBase(records){
+  const cls=[...new Set(records.map(r=>r.classe).filter(Boolean))];
+  const d=new Date().toISOString().slice(0,10);
+  const c=cls.length===1?'_'+cls[0].replace(/[^\wÀ-ÿ-]+/g,'-'):'';
+  return `Golf_EPS${c}_${d}`;
+}
+
+async function exportXLS(records){
+  if(!records||!records.length){ toast('Aucun résultat à exporter'); return; }
+  const {synth,detail}=buildRows(records);
+  const base=fileBase(records);
+  try{
+    const X=await loadXLSX();
+    const wb=X.utils.book_new();
+    const ws1=X.utils.aoa_to_sheet([H_SYNTH,...synth]);
+    ws1['!cols']=[{wch:11},{wch:7},{wch:10},{wch:10},{wch:20},{wch:14},{wch:11},{wch:15},{wch:16},{wch:15}];
+    const ws2=X.utils.aoa_to_sheet([H_DETAIL,...detail]);
+    ws2['!cols']=[{wch:11},{wch:7},{wch:10},{wch:10},{wch:20},{wch:6},{wch:9},{wch:9},{wch:9},{wch:10},{wch:11},{wch:12}];
+    X.utils.book_append_sheet(wb,ws1,'Synthèse élèves');
+    X.utils.book_append_sheet(wb,ws2,'Détail balles');
+    X.writeFile(wb, base+'.xlsx');
+    toast('Fichier Excel téléchargé ✅');
+  }catch(e){
+    // Hors ligne : format Excel XML (.xls) généré localement
+    downloadXmlXls(base+'.xls', [['Synthèse élèves',[H_SYNTH,...synth]],['Détail balles',[H_DETAIL,...detail]]]);
+    toast('Fichier .xls téléchargé (mode hors ligne) ✅');
+  }
+}
+
+function downloadXmlXls(name, sheets){
+  const x=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const body=sheets.map(([sn,rows])=>`<Worksheet ss:Name="${x(sn)}"><Table>`+
+    rows.map((r,i)=>'<Row>'+r.map(c=>{
+      const st=i===0?' ss:StyleID="h"':'';
+      return typeof c==='number'
+        ? `<Cell${st}><Data ss:Type="Number">${c}</Data></Cell>`
+        : `<Cell${st}><Data ss:Type="String">${x(c)}</Data></Cell>`;
+    }).join('')+'</Row>').join('')+'</Table></Worksheet>').join('');
+  const xml=`<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?>`+
+    `<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">`+
+    `<Styles><Style ss:ID="h"><Font ss:Bold="1"/><Interior ss:Color="#D8F3DC" ss:Pattern="Solid"/></Style></Styles>${body}</Workbook>`;
+  const blob=new Blob([xml],{type:'application/vnd.ms-excel'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+
+function exportCurrent(){ exportXLS(lastRecord?[lastRecord]:[]); }
+function exportAll(){ exportXLS(hist); }
+
+/* ════════════ VIDÉO DIFFÉRÉE ════════════ */
+const cam = {
+  stream:null, on:false, facing:'environment', delay:5, fps:20,
+  buf:[], ts:[], idx:0, start:0, last:0, shown:-1, raf:0, frozen:false, wake:null, W:0, H:0, outCtx:null
+};
+const camV = document.getElementById('cam-src');
+const camOut = document.getElementById('cam-out');
+
+function camStatus(msg){ document.getElementById('cam-status').textContent = msg||''; }
+
+function camUI(){
+  const t=document.getElementById('cam-toggle');
+  t.classList.toggle('on', cam.on);
+  t.textContent = cam.on ? '⏹ Couper la vidéo' : '🎥 Activer la vidéo différée';
+  document.getElementById('cam-card').classList.toggle('visible', cam.on || !!document.getElementById('cam-status').textContent);
+  const b=document.getElementById('cam-badge');
+  b.textContent = cam.frozen ? '⏸ Image figée' : `⏪ Différé ${cam.delay} s`;
+  b.classList.toggle('paused', cam.frozen);
+  document.getElementById('cam-pause').textContent = cam.frozen ? '▶' : '⏸';
+  camOut.classList.toggle('mirror', cam.facing==='user');
+}
+
+async function camToggle(){ cam.on ? camStop() : camStart(); }
+
+async function camStart(){
+  document.getElementById('cam-card').classList.add('visible');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    camStatus('Caméra indisponible : ouvre l\'application en https (ex. GitHub Pages).'); camUI(); return;
+  }
+  camStatus('Activation de la caméra…');
+  try{
+    cam.stream = await navigator.mediaDevices.getUserMedia({
+      audio:false,
+      video:{ facingMode:{ideal:cam.facing}, width:{ideal:1280}, height:{ideal:720} }
+    });
+  }catch(e){
+    camStatus('Accès à la caméra refusé ou impossible.'); camUI(); return;
+  }
+  camV.srcObject = cam.stream;
+  try{ await camV.play(); }catch(e){}
+  if(!camV.videoWidth) await new Promise(r=>{ camV.onloadedmetadata=()=>r(); setTimeout(r,2000); });
+  cam.on=true; cam.frozen=false;
+  camAlloc(); camWake(); camUI();
+  cancelAnimationFrame(cam.raf);
+  cam.raf=requestAnimationFrame(camTick);
+}
+
+function camStop(){
+  cancelAnimationFrame(cam.raf);
+  if(cam.stream) cam.stream.getTracks().forEach(t=>t.stop());
+  cam.stream=null; cam.on=false; cam.frozen=false; cam.buf=[]; cam.ts=[];
+  try{ cam.wake && cam.wake.release(); }catch(e){} cam.wake=null;
+  document.getElementById('cam-card').classList.remove('full');
+  camStatus(''); camUI();
+}
+
+function camAlloc(){
+  const vw=camV.videoWidth||1280, vh=camV.videoHeight||720;
+  const s=Math.min(1, Math.sqrt(160000/(vw*vh)));   // ~530×300 max : mémoire maîtrisée
+  cam.W=Math.round(vw*s); cam.H=Math.round(vh*s);
+  const N=Math.ceil(cam.delay*cam.fps*1.15)+2;
+  cam.buf=Array.from({length:N},()=>{ const c=document.createElement('canvas'); c.width=cam.W; c.height=cam.H; return c; });
+  cam.ts=new Array(N).fill(-Infinity);
+  cam.idx=0; cam.start=0; cam.shown=-1; cam.last=0;
+  camOut.width=cam.W; camOut.height=cam.H;
+  cam.outCtx=camOut.getContext('2d');
+  cam.outCtx.fillStyle='#000'; cam.outCtx.fillRect(0,0,cam.W,cam.H);
+  document.getElementById('cam-card').style.aspectRatio = cam.W+' / '+cam.H;
+}
+
+function camTick(t){
+  cam.raf=requestAnimationFrame(camTick);
+  if(!cam.on || cam.frozen) return;
+  if(t-cam.last < 1000/cam.fps - 3) return;
+  cam.last=t;
+  if(camV.readyState<2 || !camV.videoWidth) return;
+
+  // Rotation de la tablette → réallocation
+  if(Math.abs(camV.videoWidth/camV.videoHeight - cam.W/cam.H) > 0.05) camAlloc();
+
+  // Capture
+  cam.buf[cam.idx].getContext('2d').drawImage(camV,0,0,cam.W,cam.H);
+  cam.ts[cam.idx]=t;
+  cam.idx=(cam.idx+1)%cam.buf.length;
+  if(!cam.start) cam.start=t;
+
+  // Affichage de l'image d'il y a "delay" secondes
+  const elapsed=t-cam.start, D=cam.delay*1000;
+  if(elapsed<D){ camStatus(`Mise en mémoire… ${Math.ceil((D-elapsed)/1000)} s`); return; }
+  if(document.getElementById('cam-status').textContent) camStatus('');
+  const target=t-D;
+  let best=-1, bestTs=-Infinity;
+  for(let i=0;i<cam.ts.length;i++){ const v=cam.ts[i]; if(v<=target && v>bestTs){ best=i; bestTs=v; } }
+  if(best>=0 && best!==cam.shown){ cam.outCtx.drawImage(cam.buf[best],0,0); cam.shown=best; }
+}
+
+function camSetDelay(v){
+  cam.delay=+v;
+  if(cam.on){ cam.frozen=false; camAlloc(); }
+  camUI();
+}
+
+function camPause(){
+  if(!cam.on) return;
+  cam.frozen=!cam.frozen;
+  if(!cam.frozen) camAlloc();      // reprise : on repart sur un tampon propre
+  camUI();
+}
+
+async function camFlip(){
+  cam.facing = cam.facing==='environment' ? 'user' : 'environment';
+  if(cam.on){ camStop(); await camStart(); } else camUI();
+  toast(cam.facing==='user' ? 'Caméra avant' : 'Caméra arrière');
+}
+
+function camFull(){
+  const c=document.getElementById('cam-card');
+  c.classList.toggle('full');
+  document.getElementById('cam-full').textContent = c.classList.contains('full') ? '✕' : '⛶';
+}
+
+async function camWake(){
+  try{ if('wakeLock' in navigator) cam.wake = await navigator.wakeLock.request('screen'); }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && cam.on) camWake(); });
 </script>
 </body>
 </html>
